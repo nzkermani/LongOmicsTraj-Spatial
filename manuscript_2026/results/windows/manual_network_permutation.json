@@ -1,0 +1,47 @@
+{
+ "all windows": {
+  "n_pairs": 298,
+  "within_minus_between": 0.0838,
+  "p_donor": 0.00017316017316017316,
+  "n_partitions": 5775,
+  "adjacent_minus_300um": 0.0378,
+  "p_adjacent": 0.14814814814814814,
+  "n_pairings": 27
+ },
+ "L3": {
+  "n_pairs": 66,
+  "within_minus_between": 0.1005,
+  "p_donor": 0.00017316017316017316,
+  "n_partitions": 5775,
+  "adjacent_minus_300um": 0.0817,
+  "p_adjacent": 0.037037037037037035,
+  "n_pairings": 27
+ },
+ "L5": {
+  "n_pairs": 66,
+  "within_minus_between": 0.0599,
+  "p_donor": 0.00017316017316017316,
+  "n_partitions": 5775,
+  "adjacent_minus_300um": -0.0221,
+  "p_adjacent": 0.7037037037037037,
+  "n_pairings": 27
+ },
+ "L6": {
+  "n_pairs": 55,
+  "within_minus_between": 0.0633,
+  "p_donor": 0.0029437229437229437,
+  "n_partitions": 5775,
+  "adjacent_minus_300um": 0.0004,
+  "p_adjacent": 0.5185185185185185,
+  "n_pairings": 27
+ },
+ "WM": {
+  "n_pairs": 45,
+  "within_minus_between": 0.1371,
+  "p_donor": 0.010216450216450217,
+  "n_partitions": 5775,
+  "adjacent_minus_300um": 0.1853,
+  "p_adjacent": 0.07407407407407407,
+  "n_pairings": 27
+ }
+}

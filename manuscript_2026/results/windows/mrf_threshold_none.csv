@@ -1,0 +1,2 @@
+"method","k","prob","same_all3","fleiss_kappa","flat_flat","null_mean","null_sd","null_max","excess","z","p","p_ci_hi","myelin_up_up"
+"hybrid",0.25,NA,0.194,0.174,0.303,0.061,0.041,0.285,0.133,3.3,0.00799,0.0157,"12/12"

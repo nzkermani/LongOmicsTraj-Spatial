@@ -1,0 +1,20 @@
+{
+ "Interstitial Macrophages": {
+  "n_genes": 80,
+  "cells_per_network": 126,
+  "donors_healthy": 6,
+  "donors_pf_mf": 8,
+  "donors_paired": 8,
+  "sim_HH": 0.827,
+  "sim_H_PF": 0.632,
+  "sim_PF_PF": 0.674,
+  "p_healthy_vs_pf": 0.000333000333000333,
+  "n_relabellings": 3003,
+  "p_healthy_vs_pf_TMA_stratified": 0.004166666666666667,
+  "n_stratified": 240,
+  "mean_MF_minus_LF_sim_to_healthy": -0.086,
+  "p_MF_further_than_LF": 0.0546875,
+  "n_edges": 3160,
+  "edges_q05": 0
+ }
+}

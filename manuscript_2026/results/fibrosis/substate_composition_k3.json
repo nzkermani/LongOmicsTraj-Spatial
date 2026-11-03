@@ -1,0 +1,182 @@
+{
+ "AT2": {
+  "target": [
+   0.175,
+   0.345,
+   0.48
+  ],
+  "healthy": [
+   0.139,
+   0.471,
+   0.39
+  ],
+  "pf_mf": [
+   0.276,
+   0.348,
+   0.376
+  ],
+  "matched_cells_per_network": 68
+ },
+ "Alveolar FBs": {
+  "target": [
+   0.349,
+   0.412,
+   0.239
+  ],
+  "healthy": [
+   0.09,
+   0.359,
+   0.551
+  ],
+  "pf_mf": [
+   0.526,
+   0.407,
+   0.067
+  ],
+  "matched_cells_per_network": 8
+ },
+ "CD4+ T-cells": {
+  "target": [
+   0.404,
+   0.465,
+   0.131
+  ],
+  "healthy": [
+   0.278,
+   0.402,
+   0.32
+  ],
+  "pf_mf": [
+   0.404,
+   0.521,
+   0.075
+  ],
+  "matched_cells_per_network": 22
+ },
+ "Capillary": {
+  "target": [
+   0.237,
+   0.354,
+   0.409
+  ],
+  "healthy": [
+   0.067,
+   0.339,
+   0.594
+  ],
+  "pf_mf": [
+   0.588,
+   0.128,
+   0.284
+  ],
+  "matched_cells_per_network": 39
+ },
+ "Inflammatory FBs": {
+  "target": [
+   0.307,
+   0.28,
+   0.414
+  ],
+  "healthy": [
+   0.063,
+   0.854,
+   0.083
+  ],
+  "pf_mf": [
+   0.106,
+   0.013,
+   0.882
+  ],
+  "matched_cells_per_network": 0
+ },
+ "Interstitial Macrophages": {
+  "target": [
+   0.379,
+   0.413,
+   0.208
+  ],
+  "healthy": [
+   0.524,
+   0.183,
+   0.294
+  ],
+  "pf_mf": [
+   0.334,
+   0.518,
+   0.148
+  ],
+  "matched_cells_per_network": 129
+ },
+ "Monocytes/MDMs": {
+  "target": [
+   0.355,
+   0.269,
+   0.376
+  ],
+  "healthy": [
+   0.127,
+   0.302,
+   0.571
+  ],
+  "pf_mf": [
+   0.816,
+   0.092,
+   0.092
+  ],
+  "matched_cells_per_network": 3
+ },
+ "Multiciliated": {
+  "target": [
+   0.117,
+   0.478,
+   0.405
+  ],
+  "healthy": [
+   0.076,
+   0.485,
+   0.439
+  ],
+  "pf_mf": [
+   0.1,
+   0.463,
+   0.438
+  ],
+  "matched_cells_per_network": 81
+ },
+ "SMCs/Pericytes": {
+  "target": [
+   0.398,
+   0.22,
+   0.382
+  ],
+  "healthy": [
+   0.529,
+   0.363,
+   0.109
+  ],
+  "pf_mf": [
+   0.381,
+   0.093,
+   0.526
+  ],
+  "matched_cells_per_network": 9
+ },
+ "Venous": {
+  "target": [
+   0.124,
+   0.422,
+   0.454
+  ],
+  "healthy": [
+   0.239,
+   0.558,
+   0.204
+  ],
+  "pf_mf": [
+   0.105,
+   0.339,
+   0.556
+  ],
+  "matched_cells_per_network": 8
+ }
+}

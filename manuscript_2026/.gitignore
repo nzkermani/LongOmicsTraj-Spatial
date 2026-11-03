@@ -1,0 +1,9 @@
+data/
+dlpfc_out/
+dgca_out/
+simulation_out/
+dgca_check_*.csv
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store

@@ -1,0 +1,209 @@
+{
+ "cells_total": 16761,
+ "cells_comparable": 14929,
+ "coarse_accuracy": 0.349,
+ "per_class": {
+  "AT1": {
+   "n": 672,
+   "recall": 0.263,
+   "precision": 0.843,
+   "f1": 0.401
+  },
+  "AT2": {
+   "n": 1047,
+   "recall": 0.862,
+   "precision": 0.476,
+   "f1": 0.613
+  },
+  "Alveolar Mph": {
+   "n": 236,
+   "recall": 0.941,
+   "precision": 0.06,
+   "f1": 0.112
+  },
+  "Arterial": {
+   "n": 96,
+   "recall": 0.125,
+   "precision": 0.308,
+   "f1": 0.178
+  },
+  "B cells": {
+   "n": 64,
+   "recall": 0.25,
+   "precision": 0.941,
+   "f1": 0.395
+  },
+  "Basal": {
+   "n": 614,
+   "recall": 0.042,
+   "precision": 0.591,
+   "f1": 0.079
+  },
+  "Capillary": {
+   "n": 2085,
+   "recall": 0.176,
+   "precision": 0.856,
+   "f1": 0.293
+  },
+  "DCs": {
+   "n": 70,
+   "recall": 0.2,
+   "precision": 0.085,
+   "f1": 0.12
+  },
+  "Fibroblast": {
+   "n": 2127,
+   "recall": 0.666,
+   "precision": 0.328,
+   "f1": 0.44
+  },
+  "Goblet": {
+   "n": 353,
+   "recall": 0.034,
+   "precision": 0.152,
+   "f1": 0.056
+  },
+  "Interstitial Mph/Mono": {
+   "n": 1626,
+   "recall": 0.279,
+   "precision": 0.542,
+   "f1": 0.369
+  },
+  "Lymphatic": {
+   "n": 73,
+   "recall": 0.082,
+   "precision": 0.545,
+   "f1": 0.143
+  },
+  "Mast": {
+   "n": 371,
+   "recall": 0.1,
+   "precision": 0.627,
+   "f1": 0.172
+  },
+  "Multiciliated": {
+   "n": 1577,
+   "recall": 0.487,
+   "precision": 0.809,
+   "f1": 0.608
+  },
+  "NK": {
+   "n": 377,
+   "recall": 0.101,
+   "precision": 0.95,
+   "f1": 0.182
+  },
+  "Plasma": {
+   "n": 180,
+   "recall": 0.644,
+   "precision": 0.699,
+   "f1": 0.671
+  },
+  "SMC/Pericyte": {
+   "n": 1251,
+   "recall": 0.012,
+   "precision": 0.441,
+   "f1": 0.023
+  },
+  "Secretory": {
+   "n": 466,
+   "recall": 0.818,
+   "precision": 0.259,
+   "f1": 0.393
+  },
+  "T cells": {
+   "n": 910,
+   "recall": 0.119,
+   "precision": 0.522,
+   "f1": 0.193
+  },
+  "Venous": {
+   "n": 734,
+   "recall": 0.158,
+   "precision": 0.485,
+   "f1": 0.238
+  }
+ },
+ "disease_states": {
+  "Activated Fibrotic FBs": {
+   "n": 167,
+   "assigned_to": {
+    "Fibroblast": 0.826,
+    "Alveolar Mph": 0.144,
+    "AT2": 0.03
+   }
+  },
+  "Inflammatory FBs": {
+   "n": 253,
+   "assigned_to": {
+    "Fibroblast": 0.83,
+    "Alveolar Mph": 0.166,
+    "DCs": 0.004
+   }
+  },
+  "Proliferating FBs": {
+   "n": 72,
+   "assigned_to": {
+    "Fibroblast": 0.667,
+    "Alveolar Mph": 0.278,
+    "AT2": 0.028
+   }
+  },
+  "Transitional AT2": {
+   "n": 216,
+   "assigned_to": {
+    "AT2": 0.866,
+    "Fibroblast": 0.065,
+    "Alveolar Mph": 0.037
+   }
+  },
+  "KRT5-/KRT17+": {
+   "n": 18,
+   "assigned_to": {
+    "AT2": 0.611,
+    "Alveolar Mph": 0.167,
+    "Interstitial Mph/Mono": 0.111
+   }
+  },
+  "RASC": {
+   "n": 140,
+   "assigned_to": {
+    "Secretory": 0.607,
+    "AT2": 0.236,
+    "Alveolar Mph": 0.05
+   }
+  },
+  "SPP1+ Macrophages": {
+   "n": 142,
+   "assigned_to": {
+    "Alveolar Mph": 0.754,
+    "Interstitial Mph/Mono": 0.148,
+    "Fibroblast": 0.056
+   }
+  },
+  "Macrophages - IFN-activated": {
+   "n": 16,
+   "assigned_to": {
+    "Alveolar Mph": 0.688,
+    "Interstitial Mph/Mono": 0.188,
+    "Fibroblast": 0.125
+   }
+  },
+  "Proliferating Myeloid": {
+   "n": 65,
+   "assigned_to": {
+    "Interstitial Mph/Mono": 0.431,
+    "Alveolar Mph": 0.354,
+    "Fibroblast": 0.062
+   }
+  },
+  "Neutrophils": {
+   "n": 728,
+   "assigned_to": {
+    "Interstitial Mph/Mono": 0.541,
+    "Alveolar Mph": 0.148,
+    "Fibroblast": 0.107
+   }
+  }
+ }
+}

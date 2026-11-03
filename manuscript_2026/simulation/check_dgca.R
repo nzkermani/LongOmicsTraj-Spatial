@@ -1,0 +1,7 @@
+suppressPackageStartupMessages(library(DGCA))
+X <- as.matrix(read.csv("dgca_check_X.csv", row.names = 1)); rownames(X) <- paste0("g", seq_len(nrow(X)))
+n <- ncol(X) / 2; g <- factor(rep(c("a", "b"), each = n)); d <- model.matrix(~0 + g); colnames(d) <- c("a", "b")
+r <- ddcorAll(inputMat = X, design = d, compare = c("a", "b"), adjust = "none", nPerms = 0, corrType = "pearson", verbose = FALSE)
+P <- read.csv("dgca_check_py.csv"); key <- function(a, b) paste(pmin(a, b), pmax(a, b))
+r$k <- key(as.integer(sub("g", "", r$Gene1)), as.integer(sub("g", "", r$Gene2))); P$k <- key(P$i, P$j)
+m <- merge(r, P, by = "k"); cat("pairs", nrow(m), " cor(log p)", cor(log10(m$pValDiff), log10(m$p_py)), " max abs diff", max(abs(m$pValDiff - m$p_py)), "\n")

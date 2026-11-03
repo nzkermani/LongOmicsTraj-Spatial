@@ -10,6 +10,10 @@ This provides a biologically defined spatial axis along which gene-expression tr
 
 ![LongOmicsTraj spatial extension](figures/LongOmicsTraj_spatial_overview.png)
 
+## Manuscript analysis (2026): calibrated cross-sample comparison
+
+The folder [`manuscript_2026/`](manuscript_2026/) holds the code and result tables for the manuscript *Calibrated cross-sample comparison of spatial depth trajectories and cell-type networks with LongOmicsTraj* (Zounemat-Kermani and Adcock; bioRxiv preprint and *Bioinformatics* submission in preparation): GASTON restart selection, group-relative centring, donor-level network calibration, the pulmonary fibrosis application, simulations, the benchmark against commonly used methods and windows drawn without annotation. It is separate from the TERRA analysis in the rest of this repository; see [`manuscript_2026/README.md`](manuscript_2026/README.md) and run its commands from inside that folder. The centring option it uses (`center = "relative"`) is in [LongOmicsTraj](https://github.com/nzkermani/LongOmicsTraj) main.
+
 ## Analysis overview
 
 The analysis addresses three questions:

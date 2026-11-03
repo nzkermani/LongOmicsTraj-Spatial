@@ -1,0 +1,219 @@
+{
+ "genes_used": 341,
+ "plain": {
+  "reference_heldout_accuracy": 0.882,
+  "xenium_accuracy": 0.453,
+  "xenium_accuracy_prob_ge_0_7": 0.497,
+  "fraction_prob_ge_0_7": 0.806,
+  "per_class": {
+   "AT1": {
+    "n": 9568,
+    "recall": 0.73,
+    "precision": 0.355
+   },
+   "AT2": {
+    "n": 32027,
+    "recall": 0.442,
+    "precision": 0.833
+   },
+   "Alveolar Mph": {
+    "n": 7085,
+    "recall": 0.707,
+    "precision": 0.472
+   },
+   "Arterial": {
+    "n": 2843,
+    "recall": 0.447,
+    "precision": 0.207
+   },
+   "B cells": {
+    "n": 8249,
+    "recall": 0.877,
+    "precision": 0.375
+   },
+   "Basal": {
+    "n": 8834,
+    "recall": 0.241,
+    "precision": 0.659
+   },
+   "Capillary": {
+    "n": 42813,
+    "recall": 0.292,
+    "precision": 0.655
+   },
+   "DCs": {
+    "n": 2561,
+    "recall": 0.249,
+    "precision": 0.106
+   },
+   "Fibroblast": {
+    "n": 49596,
+    "recall": 0.696,
+    "precision": 0.411
+   },
+   "Goblet": {
+    "n": 5592,
+    "recall": 0.281,
+    "precision": 0.461
+   },
+   "Interstitial Mph/Mono": {
+    "n": 42208,
+    "recall": 0.101,
+    "precision": 0.675
+   },
+   "Lymphatic": {
+    "n": 2316,
+    "recall": 0.585,
+    "precision": 0.221
+   },
+   "Mast": {
+    "n": 6265,
+    "recall": 0.56,
+    "precision": 0.728
+   },
+   "Multiciliated": {
+    "n": 18615,
+    "recall": 0.788,
+    "precision": 0.731
+   },
+   "NK": {
+    "n": 7024,
+    "recall": 0.264,
+    "precision": 0.26
+   },
+   "Plasma": {
+    "n": 7190,
+    "recall": 0.397,
+    "precision": 0.488
+   },
+   "SMC/Pericyte": {
+    "n": 23342,
+    "recall": 0.727,
+    "precision": 0.351
+   },
+   "Secretory": {
+    "n": 2469,
+    "recall": 0.387,
+    "precision": 0.135
+   },
+   "T cells": {
+    "n": 32770,
+    "recall": 0.21,
+    "precision": 0.9
+   },
+   "Venous": {
+    "n": 14679,
+    "recall": 0.564,
+    "precision": 0.341
+   }
+  }
+ },
+ "zscore": {
+  "reference_heldout_accuracy": 0.882,
+  "xenium_accuracy": 0.532,
+  "xenium_accuracy_prob_ge_0_7": 0.613,
+  "fraction_prob_ge_0_7": 0.721,
+  "per_class": {
+   "AT1": {
+    "n": 9568,
+    "recall": 0.714,
+    "precision": 0.357
+   },
+   "AT2": {
+    "n": 32027,
+    "recall": 0.479,
+    "precision": 0.807
+   },
+   "Alveolar Mph": {
+    "n": 7085,
+    "recall": 0.569,
+    "precision": 0.429
+   },
+   "Arterial": {
+    "n": 2843,
+    "recall": 0.676,
+    "precision": 0.206
+   },
+   "B cells": {
+    "n": 8249,
+    "recall": 0.83,
+    "precision": 0.517
+   },
+   "Basal": {
+    "n": 8834,
+    "recall": 0.618,
+    "precision": 0.451
+   },
+   "Capillary": {
+    "n": 42813,
+    "recall": 0.478,
+    "precision": 0.671
+   },
+   "DCs": {
+    "n": 2561,
+    "recall": 0.435,
+    "precision": 0.113
+   },
+   "Fibroblast": {
+    "n": 49596,
+    "recall": 0.462,
+    "precision": 0.646
+   },
+   "Goblet": {
+    "n": 5592,
+    "recall": 0.531,
+    "precision": 0.297
+   },
+   "Interstitial Mph/Mono": {
+    "n": 42208,
+    "recall": 0.362,
+    "precision": 0.668
+   },
+   "Lymphatic": {
+    "n": 2316,
+    "recall": 0.87,
+    "precision": 0.216
+   },
+   "Mast": {
+    "n": 6265,
+    "recall": 0.815,
+    "precision": 0.506
+   },
+   "Multiciliated": {
+    "n": 18615,
+    "recall": 0.786,
+    "precision": 0.677
+   },
+   "NK": {
+    "n": 7024,
+    "recall": 0.523,
+    "precision": 0.367
+   },
+   "Plasma": {
+    "n": 7190,
+    "recall": 0.528,
+    "precision": 0.506
+   },
+   "SMC/Pericyte": {
+    "n": 23342,
+    "recall": 0.598,
+    "precision": 0.55
+   },
+   "Secretory": {
+    "n": 2469,
+    "recall": 0.277,
+    "precision": 0.094
+   },
+   "T cells": {
+    "n": 32770,
+    "recall": 0.532,
+    "precision": 0.782
+   },
+   "Venous": {
+    "n": 14679,
+    "recall": 0.62,
+    "precision": 0.422
+   }
+  }
+ }
+}
