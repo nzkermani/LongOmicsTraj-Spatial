@@ -14,9 +14,9 @@ t0 <- Sys.time(); set.seed(1)
 obj <- CreateSpatialPCAObject(counts = cnt, location = loc, project = "SpatialPCA", gene.type = "spatial",
   sparkversion = sv, numCores_spark = 2, gene.number = 3000, customGenelist = NULL,
   min.loctions = 20, min.features = 20)
-obj <- SpatialPCA_buildKernel(obj, kerneltype = "gaussian", bandwidthtype = "SJ", bandwidth.set.by.user = NULL)
-obj <- SpatialPCA_EstimateLoading(obj, fast = FALSE, SpatialPCnum = 20)
-obj <- SpatialPCA_SpatialPCs(obj, fast = FALSE)
+cat(format(Sys.time()), "start SpatialPCA_buildKernel\n"); obj <- SpatialPCA_buildKernel(obj, kerneltype = "gaussian", bandwidthtype = "SJ", bandwidth.set.by.user = NULL)
+cat(format(Sys.time()), "start SpatialPCA_EstimateLoading\n"); obj <- SpatialPCA_EstimateLoading(obj, fast = FALSE, SpatialPCnum = 20)
+cat(format(Sys.time()), "start SpatialPCA_SpatialPCs\n"); obj <- SpatialPCA_SpatialPCs(obj, fast = FALSE)
 cl <- walktrap_clustering(clusternum = 7, latent_dat = obj@SpatialPCs, knearest = 70)
 clr <- refine_cluster_10x(clusterlabels = cl, location = obj@location, shape = "hexagon")
 out <- data.frame(barcode = colnames(obj@SpatialPCs), section = s, cluster_raw = cl, cluster = clr)
