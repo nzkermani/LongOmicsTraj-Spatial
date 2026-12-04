@@ -1,10 +1,10 @@
 # Usage (from manuscript_2026): python3 windows/spatialpca_export.py; then Rscript windows/spatialpca_domains.R <section> [sparkx|spark]
 # SpatialPCA domains on one DLPFC section, following the BenchmarkST DLPFC settings
 # (gaussian kernel, SJ bandwidth, 20 spatial PCs, walktrap K=7 knearest=70, hexagon refinement).
-# Deviation: spatial genes selected with SPARK-X (sparkversion="sparkx") instead of SPARK, for run time on 2 cores.
+# Spatial genes: SPARK-X by default (second argument "sparkx"); "spark" reproduces the published SPARK selection (slower; output to dlpfc_out/spatialpca_spark).
 suppressPackageStartupMessages({library(SpatialPCA); library(Matrix)})
 args <- commandArgs(TRUE); s <- args[1]; sv <- ifelse(length(args) > 1, args[2], "sparkx")
-inp <- "dlpfc_out/spatialpca/input"; outd <- "dlpfc_out/spatialpca"
+inp <- "dlpfc_out/spatialpca/input"; outd <- if (sv == "spark") "dlpfc_out/spatialpca_spark" else "dlpfc_out/spatialpca"
 cnt <- readMM(sprintf("%s/%s_counts.mtx", inp, s))
 loc <- read.csv(sprintf("%s/%s_location.csv", inp, s), row.names = 1)
 rownames(cnt) <- make.unique(readLines(sprintf("%s/%s_genes.csv", inp, s)))
