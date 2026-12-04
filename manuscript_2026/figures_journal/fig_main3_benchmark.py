@@ -2,12 +2,13 @@
 (Full draft Figure 8; Bioinformatics version Figure 3.) Same inputs as bench/fig8_benchmark.py."""
 import sys
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/claude"); import figstyle; figstyle.apply(8)
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import figstyle; figstyle.apply(8)
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-B = "/home/claude/bench"
-OUT = f"{figstyle.OUTDIR}/fig_benchmark.png"
+HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "..", "results")
+B = os.path.join(RES, "benchmark")
+OUT = os.path.join(HERE, "fig_benchmark.png")
 INK, DARK, GRID, BG = figstyle.INK, figstyle.DARK, figstyle.GRID, figstyle.BG
 BLUE, LBLUE, NAVY, GREEN, ORANGE, LORANGE, GREY = "#1f5fb0", "#8dbcf2", "#0d366b", "#11966a", "#d9541e", "#f0a382", "#555555"
 
@@ -16,8 +17,8 @@ def sty(ax):
     ax.grid(axis="y", color=GRID); ax.set_axisbelow(True); ax.tick_params(axis="x", length=0)
 
 
-fig = plt.figure(figsize=(7.0, 8.2))
-gs = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.05], hspace=0.8, wspace=0.42)
+fig = plt.figure(figsize=(7.0, 9.0))
+gs = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.45], hspace=0.8, wspace=0.42)
 
 # A: depth patterns that differ between groups
 d = pd.read_csv(f"{B}/depth_bench.csv"); s = d[d.n_dis == 20].groupby(["offset", "method"])[["recall", "fdp"]].mean().reset_index()
@@ -61,7 +62,7 @@ ax.legend([Patch(facecolor="#9a9a9a", edgecolor="white"), Patch(facecolor="#9a9a
           ["Donor heterogeneity τ = 0.1", "τ = 0.25"], frameon=False, loc="upper left", ncol=2)
 
 # C: power
-p = pd.read_csv("/home/claude/sim/sim_networks.csv"); p = p[(p.nH == 6) & (p.ncell == 600) & (p.tau == 0.25)]
+p = pd.read_csv(os.path.join(RES, "simulation", "sim_networks.csv")); p = p[(p.nH == 6) & (p.ncell == 600) & (p.tau == 0.25)]
 g = p.groupby("delta").pA.apply(lambda v: (v < 0.05).mean())
 wg = pd.concat([pd.read_csv(f"{B}/net_wgcna.csv"), pd.read_csv(f"{B}/net_wgcna2.csv")])
 wg = wg[wg.tau == 0.25].groupby("delta").wgcna_min_Z.apply(lambda v: (v < 2).mean())
@@ -78,19 +79,44 @@ ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 ax.set_title("C  Power with rewiring (τ = 0.25)", loc="left", fontweight="bold")
 ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=1, fontsize=7, handlelength=2.2)
 
-# D: robustness to the window source
-src = {"GASTON\nconsensus": "/home/claude/dlpfc_pipeline/lot", "Manual\nlayers": "/home/claude/dlpfc_pipeline/lot_manual",
-       "BANKSY\ndomains": "/home/claude/dlpfc_pipeline/lot_banksy"}
-ax = fig.add_subplot(gs[2, 1]); sty(ax); x = np.arange(3); cols = {"none": LBLUE, "median": ORANGE, "relative": BLUE}
-for j, cn in enumerate(["none", "median", "relative"]):
-    v = [pd.read_csv(f"{d0}/threshold_sensitivity_1000_{cn}_hybrid.csv").same_all3.iloc[0] for d0 in src.values()]
-    ax.bar(x + (j - 1) * 0.27, v, 0.25, color=cols[cn], label={"none": "No centring", "median": "Median", "relative": "Relative"}[cn])
-    for xi, vi in zip(x + (j - 1) * 0.27, v):
-        ax.text(xi, vi + 0.012, f"{vi*100:.0f}", ha="center", fontsize=6.8)
-ax.set_xticks(x, list(src.keys())); ax.set_ylim(0, 0.6); ax.set_ylabel("Same topology in all 3 donors")
-    
+# D: window sources - how well windows match the layers (x) against cross-donor agreement (y)
+W = os.path.join(RES, "windows")
+S = pd.read_csv(os.path.join(W, "window_sources_summary.csv")).set_index("source")
+med = lambda f: pd.read_csv(os.path.join(W, f)).ari.median()
+# ARI: median over 12 sections against manual layers grouped into upper / deep / white matter.
+# Annotation-named GASTON and BANKSY values are those in Table 1 (computed with the original window runs).
+pts = [("gaston_annotation", 0.68, "GASTON (annot.)", "ann"), ("banksy_annotation", 0.62, "BANKSY (annot.)", "ann"),
+       ("gaston_marker", med("naming_gaston_marker_eval.csv"), "GASTON", "mk"),
+       ("banksy_marker", med("naming_banksy_marker_eval.csv"), "BANKSY", "mk"),
+       ("graphst_marker", med("naming_graphst_marker_eval.csv"), "GraphST", "mk"),
+       ("spatialpca_marker", med("naming_spatialpca_marker_eval.csv"), "SpatialPCA", "mk"),
+       ("ae_expr", med("ae_expr_eval.csv"), "Expression AE", "mk"),
+       ("mrf", med("mrf_shared_beta1_depth_eval.csv"), "Markov random field", "mk"),
+       ("ae_image", med("ae_image_eval.csv"), "H&E image AE\n(control)", "ctl")]
+# label positions in data coordinates (x, y, horizontal alignment); the zoomed axes leave the image control off scale
+lp = {"GASTON (annot.)": (0.689, 0.460, "left"), "BANKSY (annot.)": (0.607, 0.4885, "right"), "GASTON": (0.603, 0.471, "right"),
+      "Expression AE": (0.529, 0.445, "left"), "BANKSY": (0.502, 0.4015, "center"), "GraphST": (0.536, 0.3835, "center"),
+      "SpatialPCA": (0.647, 0.3825, "center"), "Markov random field": (0.758, 0.4065, "center")}
+ax = fig.add_subplot(gs[2, 1]); ax.grid(color=GRID); ax.set_axisbelow(True)
+nm = float(np.median([pd.read_csv(os.path.join(W, f"{k}_threshold_relative.csv")).iloc[0].null_mean for k, *_ in pts]))
+ref = S.loc["manual", "agree_relative"]
+ax.axhline(ref, color=INK, lw=0.9, ls=(0, (3, 2))); ax.text(0.815, ref + 0.004, f"manual layers {ref:.0%}", fontsize=6.8, ha="right")
+sty_ = {"ann": dict(color=ORANGE, marker="s"), "mk": dict(color=BLUE, marker="o")}
+for k, a, l, g in pts:
+    y = S.loc[k, "agree_relative"]
+    if g == "ctl":
+        ctl = (a, y); continue
+    big = k == "spatialpca_marker"
+    ax.scatter(a, y, s=46 if big else 34, edgecolor=INK if big else "white", lw=0.8, zorder=3, **sty_[g])
+    tx, ty, h = lp[l]; ax.text(tx, ty, l, fontsize=6.8, ha=h, va="center", fontweight="bold" if big else "normal")
+ax.text(0.815, 0.3615, f"Off scale: H&E image control (ARI {ctl[0]:.2f}, {ctl[1]:.0%});\npermutation null mean {nm:.0%}",
+        fontsize=6.5, color=DARK, va="bottom", ha="right")
+ax.set_xlim(0.45, 0.82); ax.set_ylim(0.36, 0.505)
+ax.set_xlabel("Match to layers (median ARI, 3 windows)"); ax.set_ylabel("Same topology in all 3 donors\n(relative centring)")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-ax.set_title("D  Robustness to the window source", loc="left", fontweight="bold")
-ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=3, handlelength=1.2)
+ax.set_title("D  Window sources: layer match vs agreement", loc="left", fontweight="bold")
+ax.legend([plt.Line2D([], [], ls="", **sty_["ann"]), plt.Line2D([], [], ls="", **sty_["mk"])],
+          ["Windows named by annotation", "Named by marker genes"], frameon=False, loc="upper center",
+          bbox_to_anchor=(0.5, -0.3), ncol=1, fontsize=7, handletextpad=0.3)
 fig.savefig(OUT)
 print(OUT)
