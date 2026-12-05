@@ -1,5 +1,6 @@
 data/
 dlpfc_out/
+benchmark_out/
 dgca_out/
 simulation_out/
 dgca_check_*.csv
