@@ -8,7 +8,7 @@ Clusters: GASTON consensus domains or BANKSY clusters (any segmentation works).
              across slides; profiles are grouped into 3 sets by average-linkage clustering on correlation distance,
              so clusters with the same signature match across slides; each set is then named once by markers.
 Manual layers are used only afterwards to evaluate (ARI against the same three windows).
-Usage: python name_clusters.py {gaston,banksy,graphst,spatialpca} {marker,matching} OUT_CSV
+Usage: python name_clusters.py {gaston,banksy,graphst,graphst_refined,spatialpca} {marker,matching} OUT_CSV
 """
 import sys, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
 from sklearn.metrics import adjusted_rand_score
@@ -37,6 +37,8 @@ for s in SECS:
         r = np.load(f"{RG}/{s}_consensus_depth.npz", allow_pickle=True); cl = r["domain"].astype(str)
     elif SRC == "graphst":
         cl = pd.read_csv(f"dlpfc_out/graphst/{s}_clusters.csv", dtype=str).set_index("barcode")["cluster"].reindex(bcs).fillna("NA").to_numpy()
+    elif SRC == "graphst_refined":   # GraphST clusters after its own label refinement (windows/graphst_refine.py)
+        cl = pd.read_csv(f"dlpfc_out/graphst_refined/{s}_clusters.csv", dtype=str).set_index("barcode")["cluster"].reindex(bcs).fillna("NA").to_numpy()
     elif SRC == "spatialpca":   # refined walktrap clusters from windows/spatialpca_domains.R
         cl = pd.read_csv(f"dlpfc_out/spatialpca/{s}_clusters.csv", dtype=str).set_index("barcode")["cluster"].reindex(bcs).fillna("NA").to_numpy()
     else:
