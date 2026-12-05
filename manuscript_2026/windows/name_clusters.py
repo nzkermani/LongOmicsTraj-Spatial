@@ -23,7 +23,8 @@ SECS = ["151507", "151508", "151509", "151510", "151669", "151670", "151671", "1
         "151673", "151674", "151675", "151676"]
 HV = pd.read_csv("dlpfc_out/lot/lot_expression.csv", index_col=0).index
 WIN = {"Layer1": 0, "Layer2": 0, "Layer3": 0, "Layer4": 1, "Layer5": 1, "Layer6": 1, "WM": 2}
-banksy = pd.read_csv("benchmark_out/banksy_labels.csv", dtype=str) if SRC == "banksy" else None
+import os
+banksy = pd.read_csv(os.environ.get("BANKSY_LABELS", "benchmark_out/banksy_labels.csv"), dtype=str) if SRC == "banksy" else None
 
 per = {}
 cents, owners = [], []

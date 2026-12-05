@@ -89,6 +89,8 @@ pts = [("gaston_annotation", 0.68, "GASTON (annot.)", "ann"), ("banksy_annotatio
        ("gaston_marker", med("naming_gaston_marker_eval.csv"), "GASTON", "mk"),
        ("banksy_marker", med("naming_banksy_marker_eval.csv"), "BANKSY", "mk"),
        ("graphst_marker", med("naming_graphst_marker_eval.csv"), "GraphST", "mk"),
+       ("banksy_lam02_annotation", med("naming_banksy_lam02_annotation_eval.csv"), "BANKSY (annot.), \u03bb 0.2", "ann"),
+       ("banksy_lam02_marker", med("naming_banksy_lam02_marker_eval.csv"), "BANKSY, \u03bb 0.2", "mk"),
        ("graphst_refined_marker", med("naming_graphst_refined_marker_eval.csv"), "GraphST, refined", "mk"),
        ("spatialpca_marker", med("naming_spatialpca_marker_eval.csv"), "SpatialPCA", "mk"),
        ("ae_expr", med("ae_expr_eval.csv"), "Expression AE", "mk"),
@@ -97,7 +99,7 @@ pts = [("gaston_annotation", 0.68, "GASTON (annot.)", "ann"), ("banksy_annotatio
 # label positions in data coordinates (x, y, horizontal alignment); the zoomed axes leave the image control off scale
 lp = {"GASTON (annot.)": (0.689, 0.460, "left"), "BANKSY (annot.)": (0.607, 0.4885, "right"), "GASTON": (0.603, 0.471, "right"),
       "Expression AE": (0.529, 0.445, "left"), "BANKSY": (0.502, 0.4015, "center"), "GraphST": (0.528, 0.3835, "right"),
-      "SpatialPCA": (0.647, 0.3825, "center"), "GraphST, refined": (0.556, 0.3665, "left"), "Markov random field": (0.758, 0.4065, "center")}
+      "SpatialPCA": (0.647, 0.3825, "center"), "GraphST, refined": (0.556, 0.3665, "left"), "BANKSY (annot.), \u03bb 0.2": (0.633, 0.4755, "left"), "BANKSY, \u03bb 0.2": (0.550, 0.344, "left"), "Markov random field": (0.758, 0.4065, "center")}
 ax = fig.add_subplot(gs[2, 1]); ax.grid(color=GRID); ax.set_axisbelow(True)
 nm = float(np.median([pd.read_csv(os.path.join(W, f"{k}_threshold_relative.csv")).iloc[0].null_mean for k, *_ in pts]))
 ref = S.loc["manual", "agree_relative"]
@@ -109,13 +111,17 @@ for k, a, l, g in pts:
         ctl = (a, y); continue
     big = k == "spatialpca_marker"
     ax.scatter(a, y, s=46 if big else 34, edgecolor=INK if big else "white", lw=0.8, zorder=3, **sty_[g])
-    tx, ty, h = lp[l]; ax.text(tx, ty, l, fontsize=6.8, ha=h, va="center", fontweight="bold" if big else "normal")
-g0 = (med("naming_graphst_marker_eval.csv"), S.loc["graphst_marker", "agree_relative"])
-g1 = (med("naming_graphst_refined_marker_eval.csv"), S.loc["graphst_refined_marker", "agree_relative"])
-ax.annotate("", xy=g1, xytext=g0, arrowprops=dict(arrowstyle="-|>", color=DARK, lw=0.8, shrinkA=4, shrinkB=4, mutation_scale=7))
-ax.text(0.815, 0.4235, f"Off scale: H&E image control (ARI {ctl[0]:.2f}, {ctl[1]:.0%});\npermutation null mean {nm:.0%}",
+    tx, ty, h = lp[l]; ax.text(tx, ty, "\u03bb 0.2" if k == "banksy_lam02_annotation" else l, fontsize=6.8, ha=h, va="center", fontweight="bold" if big else "normal")
+# arrows: each method's default run -> its authors' recommended setting (GraphST refinement; BANKSY lambda 0.2 for Visium)
+for a0, f0, a1, f1 in [("graphst_marker", "naming_graphst_marker_eval.csv", "graphst_refined_marker", "naming_graphst_refined_marker_eval.csv"),
+                       ("banksy_marker", "naming_banksy_marker_eval.csv", "banksy_lam02_marker", "naming_banksy_lam02_marker_eval.csv"),
+                       ("banksy_annotation", None, "banksy_lam02_annotation", "naming_banksy_lam02_annotation_eval.csv")]:
+    x0 = 0.62 if f0 is None else med(f0)
+    ax.annotate("", xy=(med(f1), S.loc[a1, "agree_relative"]), xytext=(x0, S.loc[a0, "agree_relative"]),
+                arrowprops=dict(arrowstyle="-|>", color=DARK, lw=0.8, shrinkA=4, shrinkB=4, mutation_scale=7))
+ax.text(0.815, 0.4185, f"Off scale: H&E image control (ARI {ctl[0]:.2f}, {ctl[1]:.0%});\npermutation null mean {nm:.0%}",
         fontsize=6.5, color=DARK, va="bottom", ha="right")
-ax.set_xlim(0.45, 0.82); ax.set_ylim(0.36, 0.505)
+ax.set_xlim(0.45, 0.82); ax.set_ylim(0.33, 0.505)
 ax.set_xlabel("Match to layers (median ARI, 3 windows)"); ax.set_ylabel("Same topology in all 3 donors\n(relative centring)")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 ax.set_title("D  Window sources: layer match vs agreement", loc="left", fontweight="bold")
