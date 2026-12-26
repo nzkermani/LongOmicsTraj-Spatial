@@ -21,9 +21,15 @@ fig = plt.figure(figsize=(7.0, 9.0))
 gs = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.45], hspace=0.8, wspace=0.42)
 
 # A: depth patterns that differ between groups
-d = pd.read_csv(f"{B}/depth_bench.csv"); s = d[d.n_dis == 20].groupby(["offset", "method"])[["recall", "fdp"]].mean().reset_index()
-order = ["voom_tmm", "limma_logcpm", "lot_relative_strict", "lot_relative_majority", "lot_none_majority", "lot_median_majority"]
-lab = {"voom_tmm": "limma-voom\n(TMM)", "limma_logcpm": "limma,\nlog-CP10k", "lot_relative_strict": "LOT relative,\nall donors",
+d = pd.read_csv(f"{B}/depth_bench.csv")
+# limma-voom with the donor as the unit (sections summed per donor and window, donor blocked) replaces the
+# section-blocked voom of depth_bench.csv (depth_bench_voom_donor.R; same simulated data)
+vd = pd.read_csv(f"{B}/depth_bench_voom_donor.csv"); vd = vd[vd.method == "voom_donor_sum"].assign(method="voom_donor")
+d = pd.concat([d[d.method != "voom_tmm"], vd[d.columns.intersection(vd.columns)]])
+s = d[d.n_dis == 20].groupby(["offset", "method"])[["recall", "fdp"]].mean().reset_index()
+print("A:", s.round(3).to_dict("records"))
+order = ["voom_donor", "limma_logcpm", "lot_relative_strict", "lot_relative_majority", "lot_none_majority", "lot_median_majority"]
+lab = {"voom_donor": "limma-voom,\ndonor pseudobulk", "limma_logcpm": "limma,\nlog-CP10k", "lot_relative_strict": "LOT relative,\nall donors",
        "lot_relative_majority": "LOT relative,\n2 of 3 donors", "lot_none_majority": "LOT none,\n2 of 3 donors",
        "lot_median_majority": "LOT median,\n2 of 3 donors"}
 ax = fig.add_subplot(gs[0, :]); sty(ax); x = np.arange(len(order)); w = 0.19
