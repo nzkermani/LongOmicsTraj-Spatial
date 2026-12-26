@@ -1,0 +1,14 @@
+,manual layers,consensus GASTON
+same in all 3 donors,0.4811,0.4598
+same in 2 of 3 donors,0.4401,0.4489
+all 3 donors differ,0.0788,0.0912
+of non-identical: one transition shared by all donors,0.8501,0.8407
+of non-identical: opposite directions in a transition,0.1059,0.1248
+upper-to-deep state same in all donors,0.7408,0.7237
+deep-to-WM state same in all donors,0.6625,0.6501
+pairwise Donor1 vs Donor2,0.62,0.5998
+pairwise Donor1 vs Donor3,0.69,0.6926
+pairwise Donor2 vs Donor3,0.5734,0.536
+of 2-of-3 genes: odd donor is Donor1,0.2097,0.1697
+of 2-of-3 genes: odd donor is Donor2,0.4747,0.5185
+of 2-of-3 genes: odd donor is Donor3,0.3157,0.3118

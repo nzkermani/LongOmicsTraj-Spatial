@@ -1,0 +1,32 @@
+,value
+"agreement, manual layers (k=0.25)",0.4811
+"agreement, k=0.2",0.4889
+"agreement, k=0.3",0.4806
+of non-identical: identical if the gene's threshold moved by up to 25%,0.4406
+of non-identical: same sign of both changes in all donors,0.5814
+"between-donor Pearson r of changes, upper-to-deep, min",0.7972
+"between-donor Pearson r of changes, upper-to-deep, max",0.8519
+"between-donor Pearson r of changes, deep-to-WM, min",0.7016
+"between-donor Pearson r of changes, deep-to-WM, max",0.9563
+"section-pair label agreement, adjacent sections, median",0.698
+"section-pair label agreement, adjacent sections, min",0.6273
+"section-pair label agreement, adjacent sections, max",0.7678
+"section-pair label agreement, same donor, ~300 um apart, median",0.5866
+"section-pair label agreement, same donor, ~300 um apart, min",0.5039
+"section-pair label agreement, same donor, ~300 um apart, max",0.7491
+"section-pair label agreement, different donors, median",0.5355
+"section-pair label agreement, different donors, min",0.4121
+"section-pair label agreement, different donors, max",0.6553
+"agreement, majority vote of section labels",0.4603
+donor labels identical under averaging and majority vote,0.851
+bootstrap: mean probability that all donors share a topology,0.4365
+"bootstrap: same, genes identical in observed data",0.7756
+"bootstrap: same, non-identical genes",0.1221
+bootstrap: donor labels whose most likely topology has P>=0.8,0.6905
+donor-blocked null: exact p over 216 orderings,0.0463
+donor-blocked null: mean agreement,0.1234
+frequency-preserving null: expected agreement,0.1209
+"frequency-preserving null: max of 1,000 permutations",0.142
+frequency-preserving null: p,0.001
+"agreement, leave-one-donor-out centring",0.4635
+donor labels identical to relative centring,0.8151

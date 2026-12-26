@@ -78,6 +78,8 @@ one <- function(nH, nD, ncell, tau, delta) {
     nul <- sapply(pick, function(k) { p2 <- cmb[, k]; est(p2) - est(setdiff(ids, p2)) })
     cen <- nul - obs
     p <- 2 * pmin(rowMeans(cen > 0), rowMeans(cen < 0))
+    if (Sys.getenv("CS_PCORRECT") == "1")   # (b + 1) / (n + 1): the observed relabelling counts as one draw
+      p <- pmin(1, 2 * pmin((rowSums(cen >= 0) + 1) / (np + 1), (rowSums(cen <= 0) + 1) / (np + 1)))
     out <- c(out, setNames(as.list(bh_any(p, truth)), paste0("cscore_diff_", c("any", "fp", "recall", "fdp"))))
   }
   if ("edge_cscore" %in% METHODS && requireNamespace("CSCORE", quietly = TRUE)) {
@@ -142,6 +144,7 @@ for (g in seq_len(nrow(grid))) {
   for (r in seq_len(NREP)) {
     res <- one(nn[1], nn[2], grid$ncell[g], grid$tau[g], grid$delta[g])
     rows[[length(rows) + 1]] <- data.frame(grid[g, ], rep = r, as.data.frame(res))
+    if (Sys.getenv("WRITE_EACH") == "1") write.csv(do.call(rbind, rows), OUT, row.names = FALSE)
   }
   cat(sprintf("%s tau=%.2f %s cells=%d delta=%.2f done\n", format(Sys.time(), "%H:%M"), grid$tau[g], grid$design[g],
               grid$ncell[g], grid$delta[g])); flush.console()
