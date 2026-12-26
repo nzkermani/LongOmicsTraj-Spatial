@@ -18,8 +18,8 @@ CEN = [("none", "No centring"), ("median", "Median centring"), ("relative", "Rel
 O = {c: pd.read_csv(f"{L}/ots_{c}_hybrid.csv", index_col=0) for c, _ in CEN}
 R = {c: pd.read_csv(f"{L}/threshold_sensitivity_1000_{c}_hybrid.csv").iloc[0] for c, _ in CEN}
 
-fig = plt.figure(figsize=(7.0, 8.4))
-gs = fig.add_gridspec(4, 3, height_ratios=[1, 0.32, 1.25, 1.25], hspace=0.72, wspace=0.18)
+fig = plt.figure(figsize=(7.0, 8.9))
+gs = fig.add_gridspec(4, 3, height_ratios=[1, 0.32, 1.25, 1.55], hspace=0.72, wspace=0.18)
 for i, (c, title) in enumerate(CEN):
     ax = fig.add_subplot(gs[0, i])
     t = pd.DataFrame({d: O[c][d].value_counts(normalize=True) for d in O[c].columns}).T \
@@ -75,37 +75,40 @@ parts = [("Same OTS in all three donors", (nun == 1).mean(), "#1f5fb0", "white")
          ("Same in two of three", (nun == 2).mean(), "#8dbcf2", INK),
          ("All differ", (nun == 3).mean(), "#cfcdc6", INK)]
 print("F:", [(t, round(v, 4)) for t, v, *_ in parts])
-lowr = gs[3, :].subgridspec(1, 2, width_ratios=[1.75, 1], wspace=0.42)
+lowr = gs[3, :].subgridspec(1, 3, width_ratios=[0.78, 1, 1], wspace=0.5)
 ax = fig.add_subplot(lowr[0, 0])
-lab = ["Same in all three donors", "Same in two of three", "All three differ"]
-ax.barh([2, 1, 0], [v for _, v, *_ in parts], color=[c for _, _, c, _ in parts], height=0.62)
-for y, (_, v, *_r) in zip([2, 1, 0], parts):
-    ax.text(v + 0.01, y, f"{v:.0%}", va="center", fontsize=8, color=INK)
-ax.set_yticks([2, 1, 0], lab); ax.set_xlim(0, 0.6); ax.set_ylim(-0.6, 2.6)
-ax.set_xticks([0, 0.2, 0.4, 0.6], ["0", "20%", "40%", "60%"]); ax.set_xlabel("Fraction of the 1,929 genes")
-ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
-ax.set_title("F  91% of genes share an OTS in at least two donors", loc="left", fontweight="bold")
+lab = ["All\nthree", "Two of\nthree", "All\ndiffer"]
+ax.bar([0, 1, 2], [v for _, v, *_ in parts], color=[c for _, _, c, _ in parts], width=0.66)
+for x, (_, v, *_r) in zip([0, 1, 2], parts):
+    ax.text(x, v + 0.012, f"{v:.0%}", ha="center", va="bottom", fontsize=8, color=INK)
+ax.set_xticks([0, 1, 2], lab); ax.set_ylim(0, 0.58); ax.set_xlim(-0.6, 2.6)
+ax.set_yticks([0, 0.25, 0.5], ["0", "25%", "50%"]); ax.set_ylabel("Fraction of the 1,929 genes")
+ax.set_xlabel("Donors sharing the OTS")
+ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
+ax.set_title("F  91% shared by\n2 or more donors", loc="left", fontweight="bold")
 
-# G: reliability of probabilistic OTS in simulation with known truth (3 subjects per group, noise SD 0.3)
+# G, H: reliability of probabilistic OTS in simulation with known truth (noise SD 0.3; 3 and 8 subjects per group)
 SIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "simulation")
 bn = pd.read_csv(f"{SIM}/sim_ots_probabilities_bins.csv"); sm = pd.read_csv(f"{SIM}/sim_ots_probabilities_summary.csv")
-NS, SD = 3, 0.3
-bb = bn[(bn.subjects == NS) & (bn.noise_sd == SD)].groupby(["method", "bin"])[["n", "sum_conf", "hits"]].sum().reset_index()
-ax = fig.add_subplot(lowr[0, 1]); ax.grid(color=GRID); ax.set_axisbelow(True)
-ax.plot([0, 1], [0, 1], color="#888888", lw=0.8, ls=":", zorder=1)
+SD = 0.3
 sty = {"model": ("#1f5fb0", "o", "-", "Model"), "bootstrap": ("#d9541e", "s", "--", "Bootstrap"),
        "hard": ("#555555", "X", "", "Hard")}
-for m in ("hard", "model", "bootstrap"):
-    d = bb[(bb.method == m) & (bb.n >= 50)]
-    c, mk, ls, nm = sty[m]
-    e = sm[(sm.subjects == NS) & (sm.noise_sd == SD) & (sm.method == m)].iloc[0]
-    ax.plot(d.sum_conf / d.n, d.hits / d.n, color=c, marker=mk, ls=ls or "none", ms=4.5, lw=1.2,
-            label=f"{nm} {e.ece_mean:.2f}")
-    print("G:", m, [(round(a, 2), round(b, 2)) for a, b in zip(d.sum_conf / d.n, d.hits / d.n)], "ECE", round(e.ece_mean, 3))
-ax.set_xlim(0, 1.03); ax.set_ylim(0, 1.03); ax.set_aspect("equal")
-ax.set_xticks([0, 0.5, 1.0], ["0", "0.5", "1"]); ax.set_yticks([0, 0.5, 1.0], ["0", "0.5", "1"])
-ax.set_xlabel("Predicted probability of\nmost likely OTS"); ax.set_ylabel("Observed frequency correct")
-ax.legend(frameon=False, loc="lower right", fontsize=7, handlelength=1.6, borderaxespad=0.1, title="ECE", title_fontsize=7)
-ax.set_title("G  Calibration in simulation", loc="left", fontweight="bold")
+for k, (NS, letter) in enumerate([(3, "G"), (8, "H")]):
+    bb = bn[(bn.subjects == NS) & (bn.noise_sd == SD)].groupby(["method", "bin"])[["n", "sum_conf", "hits"]].sum().reset_index()
+    ax = fig.add_subplot(lowr[0, k + 1]); ax.grid(color=GRID); ax.set_axisbelow(True)
+    ax.plot([0, 1], [0, 1], color="#888888", lw=0.8, ls=":", zorder=1)
+    for m in ("hard", "model", "bootstrap"):
+        d = bb[(bb.method == m) & (bb.n >= 50)]
+        c, mk, ls, nm = sty[m]
+        e = sm[(sm.subjects == NS) & (sm.noise_sd == SD) & (sm.method == m)].iloc[0]
+        ax.plot(d.sum_conf / d.n, d.hits / d.n, color=c, marker=mk, ls=ls or "none", ms=4.5, lw=1.2,
+                label=f"{nm} {e.ece_mean:.2f}")
+        print(letter, m, [(round(a, 2), round(b, 2)) for a, b in zip(d.sum_conf / d.n, d.hits / d.n)], "ECE", round(e.ece_mean, 3))
+    ax.set_xlim(0, 1.03); ax.set_ylim(0, 1.03); ax.set_aspect("equal")
+    ax.set_xticks([0, 0.5, 1.0], ["0", "0.5", "1"]); ax.set_yticks([0, 0.5, 1.0], ["0", "0.5", "1"])
+    ax.set_xlabel("Predicted probability of\nmost likely OTS")
+    if k == 0: ax.set_ylabel("Observed frequency correct")
+    ax.legend(frameon=False, loc="lower right", fontsize=7, handlelength=1.6, borderaxespad=0.1, title="ECE", title_fontsize=7)
+    ax.set_title(f"{letter}  Calibration, {NS} subjects\nper group (simulation)", loc="left", fontweight="bold")
 fig.savefig(OUT)
 print(OUT, len(fu), vc.to_dict())

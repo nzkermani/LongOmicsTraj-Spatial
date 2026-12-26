@@ -6,7 +6,8 @@
 # Metrics per method over all gene x group cells: Brier score (sum over the 9 OTS), log loss (probabilities
 # floored at 1e-3), accuracy of the most likely OTS, mean probability of the most likely OTS, and expected
 # calibration error (10 bins of that probability). The hard label (probability 1 on the workflow's OTS)
-# is scored the same way as a reference.
+# is scored the same way as a reference, and the unmoderated model (prior_df = 0: the subjects' sample
+# covariance alone, t with n - 1 df) is a stronger probabilistic comparator.
 # Per-bin counts for a reliability diagram (10 bins of the top probability: n, summed probability, hits)
 # go to OUT with _bins before .csv.
 # Usage: Rscript sim_ots_probabilities.R OUT.csv NREP [SUBJECTS e.g. 3,4,8] [SEED]
@@ -72,9 +73,10 @@ one <- function(n, sd) {
     ots <- as.data.frame(lot@ots); hard <- ots$topology_label[match(paste(cells$object_id, cells$group), paste(ots$object_id, ots$group))]
     Ph <- outer(hard, STATES, "==") * 1
     res <- list(hard = score(Ph, tl)); bins <- list(hard = bin_counts(Ph, tl))
-    for (m in c("model", "bootstrap")) {
+    for (m in c("model", "unmoderated", "bootstrap")) {   # unmoderated: the model with prior_df = 0
         t0 <- proc.time()[["elapsed"]]
-        l2 <- lot_ots_probabilities(lot, assay = "x", visits = visits, method = m, n_draws = 1000,
+        l2 <- lot_ots_probabilities(lot, assay = "x", visits = visits, method = if (m == "bootstrap") m else "model",
+                                    prior_df = if (m == "unmoderated") 0 else 4, n_draws = 1000,
                                     seed = sample.int(1e6, 1))
         el <- proc.time()[["elapsed"]] - t0
         p <- as.data.frame(l2@results$ots_probabilities)
