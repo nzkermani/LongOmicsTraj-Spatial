@@ -3,12 +3,12 @@ fate of the median-centring flat->up genes. Journal width (7 in), dark labels.
 (Full draft Figure 4; Bioinformatics version Figure 2.)"""
 import sys
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/claude"); import figstyle; figstyle.apply(8)
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import figstyle; figstyle.apply(8)
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-L = "/home/claude/dlpfc_pipeline/lot"
-OUT = f"{figstyle.OUTDIR}/fig_topologies_centring.png"
+L = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "dlpfc")
+OUT = sys.argv[1] if len(sys.argv) > 1 else "fig_topologies_centring.png"
 INK, DARK, GRID, BG = figstyle.INK, figstyle.DARK, figstyle.GRID, figstyle.BG
 ORDER = ["up_up", "flat_up", "down_up", "up_flat", "flat_flat", "down_flat", "up_down", "flat_down", "down_down"]
 COL = {"up_up": "#0d366b", "flat_up": "#2f78d6", "down_up": "#8dbcf2", "up_flat": "#11966a",
@@ -18,8 +18,8 @@ CEN = [("none", "No centring"), ("median", "Median centring"), ("relative", "Rel
 O = {c: pd.read_csv(f"{L}/ots_{c}_hybrid.csv", index_col=0) for c, _ in CEN}
 R = {c: pd.read_csv(f"{L}/threshold_sensitivity_1000_{c}_hybrid.csv").iloc[0] for c, _ in CEN}
 
-fig = plt.figure(figsize=(7.0, 5.9))
-gs = fig.add_gridspec(3, 3, height_ratios=[1, 0.32, 1.25], hspace=0.55, wspace=0.18)
+fig = plt.figure(figsize=(7.0, 7.0))
+gs = fig.add_gridspec(4, 3, height_ratios=[1, 0.32, 1.25, 0.42], hspace=0.72, wspace=0.18)
 for i, (c, title) in enumerate(CEN):
     ax = fig.add_subplot(gs[0, i])
     t = pd.DataFrame({d: O[c][d].value_counts(normalize=True) for d in O[c].columns}).T \
@@ -68,6 +68,22 @@ for j, v in enumerate(vc.values):
     ax.text(v + 1.5, j, f"{int(v)}", va="center", fontsize=7.5)
 ax.invert_yaxis(); ax.set_xlabel("Genes"); ax.tick_params(axis="y", length=0); ax.set_xlim(0, max(vc.values) * 1.25)
 ax.set_title(f"E  {len(fu)} genes flat→up in all\ndonors after median centring", loc="left", fontweight="bold")
-ax.text(0, -0.3, "Label in all donors under relative centring\n(differ: not the same in all donors)", transform=ax.transAxes, fontsize=7, va="top", color=DARK)
+# the relative-centring labels shown in E are explained in the caption (differ: not the same in all donors)
+# F: how many donors share each gene's OTS (relative centring, consensus-GASTON windows)
+Lr = O["relative"]; nun = Lr.nunique(axis=1)
+parts = [("Same OTS in all three donors", (nun == 1).mean(), "#1f5fb0", "white"),
+         ("Same in two of three", (nun == 2).mean(), "#8dbcf2", INK),
+         ("All differ", (nun == 3).mean(), "#cfcdc6", INK)]
+print("F:", [(t, round(v, 4)) for t, v, *_ in parts])
+ax = fig.add_subplot(gs[3, :]); left = 0
+for t, v, c, tc in parts:
+    ax.barh([0], [v], left=left, color=c, edgecolor=BG, lw=0.8, height=0.6)
+    ax.text(left + v / 2, 0, f"{t}\n{v:.0%}" if v > 0.15 else f"All differ\n{v:.0%}", ha="center", va="center", fontsize=7.5, color=tc)
+    left += v
+ax.set_xlim(0, 1); ax.set_ylim(-0.45, 0.75); ax.set_yticks([])
+ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "25%", "50%", "75%", "100%"]); ax.set_xlabel("Fraction of the 1,929 genes")
+for sp in ("left", "top", "right"): ax.spines[sp].set_visible(False)
+ax.set_title("F  Most disagreement is partial: 91% of genes share an OTS in at least two donors",
+             loc="left", fontweight="bold")
 fig.savefig(OUT)
 print(OUT, len(fu), vc.to_dict())

@@ -8,7 +8,7 @@ from matplotlib.patches import Patch
 
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "..", "results")
 B = os.path.join(RES, "benchmark")
-OUT = os.path.join(HERE, "fig_benchmark.png")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "fig_benchmark.png")
 INK, DARK, GRID, BG = figstyle.INK, figstyle.DARK, figstyle.GRID, figstyle.BG
 BLUE, LBLUE, NAVY, GREEN, ORANGE, LORANGE, GREY = "#1f5fb0", "#8dbcf2", "#0d366b", "#11966a", "#d9541e", "#f0a382", "#555555"
 
@@ -46,18 +46,29 @@ for tau in (0.1, 0.25):
     rows.append(dict(tau=tau, donor=nf.edge_donor_any.mean(), kh=nk.edge_meta_kh_any.mean(), cscore_donor=nc.edge_cscore_any.mean(),
                      dl=nf.edge_meta_any.mean(), pooled=nf.edge_pooled_any.mean(), cscore_diff=nc.cscore_diff_any.mean()))
 R = pd.DataFrame(rows)
+# diff_CSCORE rerun with 1,000 donor relabellings and a (b + 1)/(n + 1) p value: tau = 0.1 only (5 replicates)
+c1 = pd.read_csv(f"{B}/net_cscore_1000perm_delta0.csv")
+R["cscore_diff_1000"] = [c1.cscore_diff_any.mean(), np.nan]
+print("B:", R.round(3).to_dict("records"), "n reps 1000-perm:", len(c1))
 meths = [("donor", "Donor edge\ntest (ours)", BLUE), ("cscore_donor", "CS-CORE in\ndonor test", GREEN),
          ("kh", "Meta-analysis,\nKnapp–\nHartung", NAVY), ("dl", "Meta-analysis,\nDerSimonian–\nLaird", LBLUE),
-         ("pooled", "Pooled cells\n(DGCA)", ORANGE), ("cscore_diff", "diff_CSCORE\n(100 perm.)", LORANGE)]
+         ("pooled", "Pooled cells\n(DGCA)", ORANGE), ("cscore_diff", "diff_CSCORE\n100 perm.,\np = 0 allowed", LORANGE),
+         ("cscore_diff_1000", "diff_CSCORE\n1,000 perm.,\ncorrected p", LORANGE)]
 ax = fig.add_subplot(gs[1, :]); sty(ax); x = np.arange(len(meths))
 for j, tau in enumerate((0.1, 0.25)):
-    ax.bar(x + (j - 0.5) * 0.36, [R[R.tau == tau][m].iloc[0] for m, _, _ in meths], 0.34,
+    vals = [R[R.tau == tau][m].iloc[0] for m, _, _ in meths]
+    ax.bar(x + (j - 0.5) * 0.36, np.nan_to_num(vals), 0.34,
            color=[cc for _, _, cc in meths], edgecolor="white" if j == 0 else INK, lw=0.6,
            hatch=None if j == 0 else "////")
-ax.axhline(0.05, color=INK, lw=0.9, ls=(0, (3, 2))); ax.text(len(meths) - 0.45, 0.07, "5%", fontsize=7.5, ha="right")
+    for xi, v in zip(x, vals):
+        if np.isnan(v):
+            ax.text(xi + (j - 0.5) * 0.36, 0.075, "n.d.", ha="center", va="bottom", fontsize=7, color=DARK)
+        elif v == 0:
+            ax.text(xi + (j - 0.5) * 0.36, 0.075, "0%", ha="center", va="bottom", fontsize=7, color=INK)
+ax.axhline(0.05, color=INK, lw=0.9, ls=(0, (3, 2))); ax.text(-0.55, 0.07, "5%", fontsize=7.5, ha="left")
 ax.set_xticks(x, [l for _, l, _ in meths]); ax.set_ylim(0, 1.05); ax.set_ylabel("Null replicates with\nany edge called")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-ax.set_title("B  Edge-level calibration with no rewiring (6 v 8 donors, 600 cells)", loc="left", fontweight="bold")
+ax.set_title("B  False edge calls with no rewiring (6 v 8 donors, 600 cells)", loc="left", fontweight="bold")
 ax.legend([Patch(facecolor="#9a9a9a", edgecolor="white"), Patch(facecolor="#9a9a9a", edgecolor=INK, hatch="////")],
           ["Donor heterogeneity τ = 0.1", "τ = 0.25"], frameon=False, loc="upper left", ncol=2)
 
@@ -69,11 +80,15 @@ wg = wg[wg.tau == 0.25].groupby("delta").wgcna_min_Z.apply(lambda v: (v < 2).mea
 kk = sel(k)[sel(k).tau == 0.25].groupby("delta")[["edge_meta_kh_recall", "edge_donor_recall"]].mean()
 cc = c[c.tau == 0.25].groupby("delta").edge_cscore_recall.mean()
 ax = fig.add_subplot(gs[2, 0]); sty(ax)
-for y, l, col, mk, ls in [(g, "Network test (ours), power", BLUE, "o", "-"), (wg, "WGCNA module preservation", GREY, "s", "-"),
+for y, l, col, mk, ls in [(g, "Network test (ours), power", BLUE, "o", "-"), (wg, "WGCNA module preservation, unsigned", GREY, "s", "-"),
                           (kk.edge_meta_kh_recall, "Meta-analysis (KH), edge recall", NAVY, "D", "--"),
                           (kk.edge_donor_recall, "Donor edge test (ours), edge recall", BLUE, "o", "--"),
                           (cc, "CS-CORE in donor test, edge recall", GREEN, "^", "--")]:
     ax.plot(y.index, y.values, color=col, marker=mk, ls=ls, lw=1.5, ms=4.5, label=l, mec="white", mew=0.6)
+# signed WGCNA (networkType = "signed"), run at delta = 0 and 1 only (5 replicates each)
+ws = pd.read_csv(f"{B}/net_wgcna_signed.csv"); ws = ws[ws.tau == 0.25].groupby("delta").wgcna_signed_min_Z.apply(lambda v: (v < 2).mean())
+print("C signed WGCNA:", ws.to_dict(), "unsigned:", wg.round(2).to_dict())
+ax.plot(ws.index, ws.values, color=GREY, marker="s", ls="none", ms=5.5, mfc="white", mew=1.3, label="WGCNA, signed networks (δ = 0, 1)")
 ax.set_xticks([0, 0.25, 0.5, 1]); ax.set_ylim(0, 1.05); ax.set_xlabel("Rewiring strength δ (1 = sign flip)")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 ax.set_title("C  Power with rewiring (τ = 0.25)", loc="left", fontweight="bold")

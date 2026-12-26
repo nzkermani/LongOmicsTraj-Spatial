@@ -9,6 +9,7 @@
 #   edge_pooled : pooled-cell Fisher z test (= DGCA ddcorAll), BH
 #   dcanr_*     : dcanr methods on pooled cells (if installed)
 #   wgcna_pres  : WGCNA module preservation of healthy modules in disease (pooled cells); call if any Zsummary < 2
+#   wgcna_signed: as wgcna_pres with signed networks (networkType = "signed")
 # Usage: Rscript net_bench.R OUT.csv NREP [methods]
 suppressPackageStartupMessages({ library(stats) })
 args <- commandArgs(TRUE); OUT <- args[1]; NREP <- as.integer(args[2])
@@ -119,6 +120,17 @@ one <- function(nH, nD, ncell, tau, delta) {
       referenceNetworks = 1, nPermutations = 50, randomSeed = 1, verbose = 0, quickCor = 0)))
     zs <- mp$preservation$Z$ref.H$inColumnsAlsoPresentIn.D[paste0("m", 1:F), "Zsummary.pres"]
     out$wgcna_min_Z <- min(zs); out$wgcna_mod1_Z <- zs[1]
+  }
+  if ("wgcna_signed" %in% METHODS && requireNamespace("WGCNA", quietly = TRUE)) {
+    # as wgcna_pres, but with signed networks, which keep the sign of correlations
+    colnames(XH) <- colnames(XD) <- paste0("g", 1:G)
+    mods <- rep(c(paste0("m", 1:F)), each = MOD)
+    mp <- suppressMessages(suppressWarnings(WGCNA::modulePreservation(
+      multiData = list(H = list(data = XH), D = list(data = XD)), multiColor = list(H = mods),
+      referenceNetworks = 1, nPermutations = 50, randomSeed = 1, verbose = 0, quickCor = 0,
+      networkType = "signed")))
+    zs <- mp$preservation$Z$ref.H$inColumnsAlsoPresentIn.D[paste0("m", 1:F), "Zsummary.pres"]
+    out$wgcna_signed_min_Z <- min(zs); out$wgcna_signed_mod1_Z <- zs[1]
   }
   out
 }
